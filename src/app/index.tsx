@@ -1,98 +1,110 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
+import { HomeHeader } from '@/components/header/home-header';
+import { MediaResearchHub } from '@/components/home/media-research-hub';
+import { NewsroomSection } from '@/components/home/newsroom-section';
+import { PartnersSlider } from '@/components/home/partners-slider';
+import { RenewsBanner } from '@/components/home/renews-banner';
+import { ResearchSeries } from '@/components/home/research-series';
+import { ServiceCards } from '@/components/home/service-cards';
+import { SiteFooter } from '@/components/home/site-footer';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import { MaxContentWidth, Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 
 export default function HomeScreen() {
+  const theme = useTheme();
+
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
+    <ThemedView style={styles.screen}>
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}>
+        <HomeHeader />
+
+        <View style={styles.hero}>
+          <ThemedText type="title" themeColor="heading" style={styles.heading}>
+            Shaping Policy Resources, Governance and National Direction
           </ThemedText>
-        </ThemedView>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+          <View style={[styles.divider, { backgroundColor: theme.accent }]} />
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+          <ThemedText themeColor="textSecondary" style={styles.paragraph}>
+            Independent research for better communities, responsible resource management and
+            fairer consumer policy.
+          </ThemedText>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
+          <View style={styles.quoteRow}>
+            <View style={[styles.quoteBar, { backgroundColor: theme.accent }]} />
+            <ThemedText type="smallBold" themeColor="accent" style={styles.quote}>
+              FROM RESEARCH TO POLICY OUTCOMES, DEFINING PAKISTAN&apos;S NATIONAL PRIORITIES.
+            </ThemedText>
+          </View>
+        </View>
+
+        <View style={styles.servicesSection}>
+          <ServiceCards />
+        </View>
+
+        <NewsroomSection />
+
+        <ResearchSeries />
+
+        <MediaResearchHub />
+
+        <RenewsBanner />
+
+        <PartnersSlider />
+
+        <SiteFooter />
+      </ScrollView>
     </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
+  scrollContent: {
+    paddingBottom: Spacing.two,
+  },
+  hero: {
     maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
+    alignSelf: 'center',
+    width: '100%',
     paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
+    paddingTop: Spacing.five,
     gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  },
+  heading: {
+    fontSize: 26,
+    lineHeight: 34,
+  },
+  divider: {
+    width: 48,
+    height: 3,
+    borderRadius: 2,
+  },
+  paragraph: {
+    lineHeight: 22,
+  },
+  quoteRow: {
+    flexDirection: 'row',
+    gap: Spacing.two,
+    marginTop: Spacing.one,
+  },
+  quoteBar: {
+    width: 3,
+    borderRadius: 2,
+  },
+  quote: {
+    flex: 1,
+    fontStyle: 'italic',
+    lineHeight: 18,
+  },
+  servicesSection: {
+    paddingTop: Spacing.four,
   },
 });
